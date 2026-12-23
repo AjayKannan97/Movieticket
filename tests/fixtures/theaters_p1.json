@@ -1,0 +1,58 @@
+{
+ "pageCount": 7,
+ "totalItemCount": 336,
+ "pageNumber": 1,
+ "pageSize": 50,
+ "hasPreviousPage": false,
+ "hasNextPage": true,
+ "data": [
+  {
+   "theaterId": 231,
+   "theaterName": "Cinemark West Plano XD and SCREENX",
+   "address1": "3800 Dallas Parkway",
+   "city": "Plano",
+   "state": "TX",
+   "zipcode": "75093",
+   "latitude": "33.049240",
+   "longitude": "-96.827987",
+   "distanceInMiles": 2.3,
+   "timeZone": "America/Chicago"
+  },
+  {
+   "theaterId": 193,
+   "theaterName": "Cinemark Central Plano",
+   "address1": "1818 Coit Rd",
+   "city": "Plano",
+   "state": "TX",
+   "zipcode": "75075",
+   "latitude": "33.024669",
+   "longitude": "-96.770036",
+   "distanceInMiles": 4.1,
+   "timeZone": "America/Chicago"
+  },
+  {
+   "theaterId": 1055,
+   "theaterName": "Cinemark Frisco Square and XD",
+   "address1": "5655 Frisco Square Blvd",
+   "city": "Frisco",
+   "state": "TX",
+   "zipcode": "75034",
+   "latitude": "33.150315",
+   "longitude": "-96.83756",
+   "distanceInMiles": 5.4,
+   "timeZone": "America/Chicago"
+  },
+  {
+   "theaterId": 251,
+   "theaterName": "Cinemark Legacy and XD",
+   "address1": "7201 Central Expy",
+   "city": "Plano",
+   "state": "TX",
+   "zipcode": "75025",
+   "latitude": "33.070886",
+   "longitude": "-96.691062",
+   "distanceInMiles": 6.6,
+   "timeZone": "America/Chicago"
+  }
+ ]
+}
