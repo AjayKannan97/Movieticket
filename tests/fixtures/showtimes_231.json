@@ -1,0 +1,715 @@
+[
+ {
+  "cinemarkMovieId": 110907,
+  "movieId": 110907,
+  "movieTitle": "Avengers: Doomsday",
+  "movieRating": "PG-13",
+  "movieRuntimeMinutes": 150,
+  "moviePosterUrl": "/papi/media/file/umb---ywdb00mc---mdavengersdoomsdaypayoff.jpg?prefix=media",
+  "showtimesByPrintType": [
+   {
+    "printTypeName": "XD Luxury Lounger RealD 3D Infinity Vision D-Box",
+    "showtimes": [
+     {
+      "id": 871226,
+      "isPrivateWatchParty": false,
+      "linkedShowtimeId": 871222,
+      "midnightShowtime": false,
+      "passRestricted": true,
+      "seatingConfigId": 76,
+      "seatsAvailable": 128,
+      "startTime": "2026-12-24T04:40:00.000Z",
+      "status": 0,
+      "totalSeats": 273
+     }
+    ]
+   },
+   {
+    "printTypeName": "Luxury Lounger XD Infinity Vision XD D-Box",
+    "showtimes": [
+     {
+      "id": 871223,
+      "isPrivateWatchParty": false,
+      "linkedShowtimeId": 871231,
+      "midnightShowtime": false,
+      "passRestricted": true,
+      "seatingConfigId": 76,
+      "seatsAvailable": 63,
+      "startTime": "2026-12-23T16:55:00.000Z",
+      "status": 0,
+      "totalSeats": 273
+     },
+     {
+      "id": 871224,
+      "isPrivateWatchParty": false,
+      "linkedShowtimeId": 871232,
+      "midnightShowtime": false,
+      "passRestricted": true,
+      "seatingConfigId": 76,
+      "seatsAvailable": 46,
+      "startTime": "2026-12-23T20:50:00.000Z",
+      "status": 0,
+      "totalSeats": 273
+     },
+     {
+      "id": 871225,
+      "isPrivateWatchParty": false,
+      "linkedShowtimeId": 871233,
+      "midnightShowtime": false,
+      "passRestricted": true,
+      "seatingConfigId": 76,
+      "seatsAvailable": 56,
+      "startTime": "2026-12-24T00:45:00.000Z",
+      "status": 0,
+      "totalSeats": 273
+     }
+    ]
+   },
+   {
+    "printTypeName": "Luxury Lounger ScreenX Infinity Vision",
+    "showtimes": [
+     {
+      "id": 871227,
+      "isPrivateWatchParty": false,
+      "linkedShowtimeId": 0,
+      "midnightShowtime": false,
+      "passRestricted": true,
+      "seatingConfigId": 39,
+      "seatsAvailable": 59,
+      "startTime": "2026-12-23T15:55:00.000Z",
+      "status": 0,
+      "totalSeats": 187
+     },
+     {
+      "id": 871228,
+      "isPrivateWatchParty": false,
+      "linkedShowtimeId": 0,
+      "midnightShowtime": false,
+      "passRestricted": true,
+      "seatingConfigId": 39,
+      "seatsAvailable": 49,
+      "startTime": "2026-12-23T19:50:00.000Z",
+      "status": 0,
+      "totalSeats": 187
+     },
+     {
+      "id": 871229,
+      "isPrivateWatchParty": false,
+      "linkedShowtimeId": 0,
+      "midnightShowtime": false,
+      "passRestricted": true,
+      "seatingConfigId": 39,
+      "seatsAvailable": 45,
+      "startTime": "2026-12-23T23:45:00.000Z",
+      "status": 0,
+      "totalSeats": 187
+     },
+     {
+      "id": 871230,
+      "isPrivateWatchParty": false,
+      "linkedShowtimeId": 0,
+      "midnightShowtime": false,
+      "passRestricted": true,
+      "seatingConfigId": 39,
+      "seatsAvailable": 51,
+      "startTime": "2026-12-24T03:40:00.000Z",
+      "status": 0,
+      "totalSeats": 187
+     }
+    ]
+   },
+   {
+    "printTypeName": "Luxury Lounger RealD 3D D-Box",
+    "showtimes": [
+     {
+      "id": 874506,
+      "isPrivateWatchParty": false,
+      "linkedShowtimeId": 874513,
+      "midnightShowtime": false,
+      "passRestricted": true,
+      "seatingConfigId": 66,
+      "seatsAvailable": 116,
+      "startTime": "2026-12-23T21:15:00.000Z",
+      "status": 0,
+      "totalSeats": 149
+     }
+    ]
+   },
+   {
+    "printTypeName": "Luxury Lounger RealD 3D",
+    "showtimes": [
+     {
+      "id": 889433,
+      "isPrivateWatchParty": false,
+      "linkedShowtimeId": 0,
+      "midnightShowtime": false,
+      "passRestricted": true,
+      "seatingConfigId": 33,
+      "seatsAvailable": 162,
+      "startTime": "2026-12-23T15:10:00.000Z",
+      "status": 0,
+      "totalSeats": 162
+     },
+     {
+      "id": 874507,
+      "isPrivateWatchParty": false,
+      "linkedShowtimeId": 0,
+      "midnightShowtime": false,
+      "passRestricted": true,
+      "seatingConfigId": 42,
+      "seatsAvailable": 107,
+      "startTime": "2026-12-23T16:25:00.000Z",
+      "status": 0,
+      "totalSeats": 110
+     },
+     {
+      "id": 889460,
+      "isPrivateWatchParty": false,
+      "linkedShowtimeId": 0,
+      "midnightShowtime": false,
+      "passRestricted": true,
+      "seatingConfigId": 71,
+      "seatsAvailable": 85,
+      "startTime": "2026-12-23T22:15:00.000Z",
+      "status": 0,
+      "totalSeats": 85
+     }
+    ]
+   },
+   {
+    "printTypeName": "Standard Format Luxury Lounger D-Box",
+    "showtimes": [
+     {
+      "id": 889427,
+      "isPrivateWatchParty": false,
+      "linkedShowtimeId": 889440,
+      "midnightShowtime": false,
+      "passRestricted": true,
+      "seatingConfigId": 66,
+      "seatsAvailable": 149,
+      "startTime": "2026-12-23T13:50:00.000Z",
+      "status": 0,
+      "totalSeats": 149
+     },
+     {
+      "id": 874494,
+      "isPrivateWatchParty": false,
+      "linkedShowtimeId": 874510,
+      "midnightShowtime": false,
+      "passRestricted": true,
+      "seatingConfigId": 66,
+      "seatsAvailable": 116,
+      "startTime": "2026-12-23T17:20:00.000Z",
+      "status": 0,
+      "totalSeats": 149
+     },
+     {
+      "id": 874495,
+      "isPrivateWatchParty": false,
+      "linkedShowtimeId": 874511,
+      "midnightShowtime": false,
+      "passRestricted": true,
+      "seatingConfigId": 66,
+      "seatsAvailable": 54,
+      "startTime": "2026-12-24T01:10:00.000Z",
+      "status": 0,
+      "totalSeats": 149
+     },
+     {
+      "id": 874496,
+      "isPrivateWatchParty": false,
+      "linkedShowtimeId": 874512,
+      "midnightShowtime": false,
+      "passRestricted": true,
+      "seatingConfigId": 66,
+      "seatsAvailable": 144,
+      "startTime": "2026-12-24T05:05:00.000Z",
+      "status": 0,
+      "totalSeats": 149
+     }
+    ]
+   },
+   {
+    "printTypeName": "Standard Format Luxury Lounger",
+    "showtimes": [
+     {
+      "id": 889428,
+      "isPrivateWatchParty": false,
+      "linkedShowtimeId": 0,
+      "midnightShowtime": false,
+      "passRestricted": true,
+      "seatingConfigId": 28,
+      "seatsAvailable": 142,
+      "startTime": "2026-12-23T14:10:00.000Z",
+      "status": 0,
+      "totalSeats": 142
+     },
+     {
+      "id": 889431,
+      "isPrivateWatchParty": false,
+      "linkedShowtimeId": 0,
+      "midnightShowtime": false,
+      "passRestricted": true,
+      "seatingConfigId": 41,
+      "seatsAvailable": 144,
+      "startTime": "2026-12-23T14:30:00.000Z",
+      "status": 0,
+      "totalSeats": 144
+     },
+     {
+      "id": 889454,
+      "isPrivateWatchParty": false,
+      "linkedShowtimeId": 0,
+      "midnightShowtime": false,
+      "passRestricted": true,
+      "seatingConfigId": 71,
+      "seatsAvailable": 85,
+      "startTime": "2026-12-23T14:45:00.000Z",
+      "status": 0,
+      "totalSeats": 85
+     },
+     {
+      "id": 874502,
+      "isPrivateWatchParty": false,
+      "linkedShowtimeId": 0,
+      "midnightShowtime": false,
+      "passRestricted": true,
+      "seatingConfigId": 24,
+      "seatsAvailable": 64,
+      "startTime": "2026-12-23T15:00:00.000Z",
+      "status": 0,
+      "totalSeats": 86
+     },
+     {
+      "id": 889450,
+      "isPrivateWatchParty": false,
+      "linkedShowtimeId": 0,
+      "midnightShowtime": false,
+      "passRestricted": true,
+      "seatingConfigId": 37,
+      "seatsAvailable": 62,
+      "startTime": "2026-12-23T16:35:00.000Z",
+      "status": 0,
+      "totalSeats": 70
+     },
+     {
+      "id": 874498,
+      "isPrivateWatchParty": false,
+      "linkedShowtimeId": 0,
+      "midnightShowtime": false,
+      "passRestricted": true,
+      "seatingConfigId": 28,
+      "seatsAvailable": 72,
+      "startTime": "2026-12-23T17:45:00.000Z",
+      "status": 0,
+      "totalSeats": 142
+     },
+     {
+      "id": 889432,
+      "isPrivateWatchParty": false,
+      "linkedShowtimeId": 0,
+      "midnightShowtime": false,
+      "passRestricted": true,
+      "seatingConfigId": 41,
+      "seatsAvailable": 144,
+      "startTime": "2026-12-23T18:10:00.000Z",
+      "status": 0,
+      "totalSeats": 144
+     },
+     {
+      "id": 889449,
+      "isPrivateWatchParty": false,
+      "linkedShowtimeId": 0,
+      "midnightShowtime": false,
+      "passRestricted": true,
+      "seatingConfigId": 71,
+      "seatsAvailable": 83,
+      "startTime": "2026-12-23T18:25:00.000Z",
+      "status": 0,
+      "totalSeats": 85
+     },
+     {
+      "id": 889435,
+      "isPrivateWatchParty": false,
+      "linkedShowtimeId": 0,
+      "midnightShowtime": false,
+      "passRestricted": true,
+      "seatingConfigId": 33,
+      "seatsAvailable": 145,
+      "startTime": "2026-12-23T18:45:00.000Z",
+      "status": 0,
+      "totalSeats": 162
+     },
+     {
+      "id": 874503,
+      "isPrivateWatchParty": false,
+      "linkedShowtimeId": 0,
+      "midnightShowtime": false,
+      "passRestricted": true,
+      "seatingConfigId": 24,
+      "seatsAvailable": 49,
+      "startTime": "2026-12-23T18:55:00.000Z",
+      "status": 0,
+      "totalSeats": 86
+     },
+     {
+      "id": 889451,
+      "isPrivateWatchParty": false,
+      "linkedShowtimeId": 0,
+      "midnightShowtime": false,
+      "passRestricted": true,
+      "seatingConfigId": 37,
+      "seatsAvailable": 61,
+      "startTime": "2026-12-23T20:30:00.000Z",
+      "status": 0,
+      "totalSeats": 70
+     },
+     {
+      "id": 874499,
+      "isPrivateWatchParty": false,
+      "linkedShowtimeId": 0,
+      "midnightShowtime": false,
+      "passRestricted": true,
+      "seatingConfigId": 28,
+      "seatsAvailable": 59,
+      "startTime": "2026-12-23T21:40:00.000Z",
+      "status": 0,
+      "totalSeats": 142
+     },
+     {
+      "id": 889436,
+      "isPrivateWatchParty": false,
+      "linkedShowtimeId": 0,
+      "midnightShowtime": false,
+      "passRestricted": true,
+      "seatingConfigId": 33,
+      "seatsAvailable": 156,
+      "startTime": "2026-12-23T22:35:00.000Z",
+      "status": 0,
+      "totalSeats": 162
+     },
+     {
+      "id": 874504,
+      "isPrivateWatchParty": false,
+      "linkedShowtimeId": 0,
+      "midnightShowtime": false,
+      "passRestricted": true,
+      "seatingConfigId": 24,
+      "seatsAvailable": 45,
+      "startTime": "2026-12-23T22:50:00.000Z",
+      "status": 0,
+      "totalSeats": 86
+     },
+     {
+      "id": 889442,
+      "isPrivateWatchParty": false,
+      "linkedShowtimeId": 0,
+      "midnightShowtime": false,
+      "passRestricted": true,
+      "seatingConfigId": 34,
+      "seatsAvailable": 56,
+      "startTime": "2026-12-24T00:00:00.000Z",
+      "status": 0,
+      "totalSeats": 70
+     },
+     {
+      "id": 874497,
+      "isPrivateWatchParty": false,
+      "linkedShowtimeId": 0,
+      "midnightShowtime": false,
+      "passRestricted": true,
+      "seatingConfigId": 42,
+      "seatsAvailable": 37,
+      "startTime": "2026-12-24T00:15:00.000Z",
+      "status": 0,
+      "totalSeats": 110
+     },
+     {
+      "id": 889452,
+      "isPrivateWatchParty": false,
+      "linkedShowtimeId": 0,
+      "midnightShowtime": false,
+      "passRestricted": true,
+      "seatingConfigId": 37,
+      "seatsAvailable": 59,
+      "startTime": "2026-12-24T00:25:00.000Z",
+      "status": 0,
+      "totalSeats": 70
+     },
+     {
+      "id": 874500,
+      "isPrivateWatchParty": false,
+      "linkedShowtimeId": 0,
+      "midnightShowtime": false,
+      "passRestricted": true,
+      "seatingConfigId": 28,
+      "seatsAvailable": 61,
+      "startTime": "2026-12-24T01:35:00.000Z",
+      "status": 0,
+      "totalSeats": 142
+     },
+     {
+      "id": 874505,
+      "isPrivateWatchParty": false,
+      "linkedShowtimeId": 0,
+      "midnightShowtime": false,
+      "passRestricted": true,
+      "seatingConfigId": 24,
+      "seatsAvailable": 44,
+      "startTime": "2026-12-24T02:45:00.000Z",
+      "status": 0,
+      "totalSeats": 86
+     },
+     {
+      "id": 889443,
+      "isPrivateWatchParty": false,
+      "linkedShowtimeId": 0,
+      "midnightShowtime": false,
+      "passRestricted": true,
+      "seatingConfigId": 34,
+      "seatsAvailable": 66,
+      "startTime": "2026-12-24T03:55:00.000Z",
+      "status": 0,
+      "totalSeats": 70
+     },
+     {
+      "id": 889453,
+      "isPrivateWatchParty": false,
+      "linkedShowtimeId": 0,
+      "midnightShowtime": false,
+      "passRestricted": true,
+      "seatingConfigId": 37,
+      "seatsAvailable": 64,
+      "startTime": "2026-12-24T04:15:00.000Z",
+      "status": 0,
+      "totalSeats": 70
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "cinemarkMovieId": 109912,
+  "movieId": 109912,
+  "movieTitle": "Dune: Part Three",
+  "movieRating": "PG-13",
+  "movieRuntimeMinutes": 150,
+  "moviePosterUrl": "/papi/media/file/umb---wa2l3bqe---mddune3offposter.jpg?prefix=media",
+  "showtimesByPrintType": [
+   {
+    "printTypeName": "Luxury Lounger XD XD D-Box",
+    "showtimes": [
+     {
+      "id": 887001,
+      "isPrivateWatchParty": false,
+      "linkedShowtimeId": 887000,
+      "midnightShowtime": false,
+      "passRestricted": true,
+      "seatingConfigId": 80,
+      "seatsAvailable": 264,
+      "startTime": "2026-12-23T14:15:00.000Z",
+      "status": 0,
+      "totalSeats": 272
+     },
+     {
+      "id": 874767,
+      "isPrivateWatchParty": false,
+      "linkedShowtimeId": 874759,
+      "midnightShowtime": false,
+      "passRestricted": true,
+      "seatingConfigId": 80,
+      "seatsAvailable": 170,
+      "startTime": "2026-12-23T17:50:00.000Z",
+      "status": 0,
+      "totalSeats": 272
+     },
+     {
+      "id": 874768,
+      "isPrivateWatchParty": false,
+      "linkedShowtimeId": 874760,
+      "midnightShowtime": false,
+      "passRestricted": true,
+      "seatingConfigId": 80,
+      "seatsAvailable": 152,
+      "startTime": "2026-12-23T21:25:00.000Z",
+      "status": 0,
+      "totalSeats": 272
+     },
+     {
+      "id": 874769,
+      "isPrivateWatchParty": false,
+      "linkedShowtimeId": 874761,
+      "midnightShowtime": false,
+      "passRestricted": true,
+      "seatingConfigId": 80,
+      "seatsAvailable": 111,
+      "startTime": "2026-12-24T01:00:00.000Z",
+      "status": 0,
+      "totalSeats": 272
+     },
+     {
+      "id": 874770,
+      "isPrivateWatchParty": false,
+      "linkedShowtimeId": 874762,
+      "midnightShowtime": false,
+      "passRestricted": true,
+      "seatingConfigId": 80,
+      "seatsAvailable": 234,
+      "startTime": "2026-12-24T04:35:00.000Z",
+      "status": 0,
+      "totalSeats": 272
+     }
+    ]
+   },
+   {
+    "printTypeName": "Standard Format Luxury Lounger",
+    "showtimes": [
+     {
+      "id": 874771,
+      "isPrivateWatchParty": false,
+      "linkedShowtimeId": 0,
+      "midnightShowtime": false,
+      "passRestricted": true,
+      "seatingConfigId": 53,
+      "seatsAvailable": 159,
+      "startTime": "2026-12-23T15:00:00.000Z",
+      "status": 0,
+      "totalSeats": 161
+     },
+     {
+      "id": 889015,
+      "isPrivateWatchParty": false,
+      "linkedShowtimeId": 0,
+      "midnightShowtime": false,
+      "passRestricted": true,
+      "seatingConfigId": 31,
+      "seatsAvailable": 85,
+      "startTime": "2026-12-23T15:35:00.000Z",
+      "status": 0,
+      "totalSeats": 87
+     },
+     {
+      "id": 874763,
+      "isPrivateWatchParty": false,
+      "linkedShowtimeId": 0,
+      "midnightShowtime": false,
+      "passRestricted": true,
+      "seatingConfigId": 32,
+      "seatsAvailable": 101,
+      "startTime": "2026-12-23T17:20:00.000Z",
+      "status": 0,
+      "totalSeats": 110
+     },
+     {
+      "id": 874772,
+      "isPrivateWatchParty": false,
+      "linkedShowtimeId": 0,
+      "midnightShowtime": false,
+      "passRestricted": true,
+      "seatingConfigId": 53,
+      "seatsAvailable": 158,
+      "startTime": "2026-12-23T18:35:00.000Z",
+      "status": 0,
+      "totalSeats": 161
+     },
+     {
+      "id": 889016,
+      "isPrivateWatchParty": false,
+      "linkedShowtimeId": 0,
+      "midnightShowtime": false,
+      "passRestricted": true,
+      "seatingConfigId": 31,
+      "seatsAvailable": 85,
+      "startTime": "2026-12-23T19:10:00.000Z",
+      "status": 0,
+      "totalSeats": 87
+     },
+     {
+      "id": 874764,
+      "isPrivateWatchParty": false,
+      "linkedShowtimeId": 0,
+      "midnightShowtime": false,
+      "passRestricted": true,
+      "seatingConfigId": 32,
+      "seatsAvailable": 101,
+      "startTime": "2026-12-23T20:55:00.000Z",
+      "status": 0,
+      "totalSeats": 110
+     },
+     {
+      "id": 874773,
+      "isPrivateWatchParty": false,
+      "linkedShowtimeId": 0,
+      "midnightShowtime": false,
+      "passRestricted": true,
+      "seatingConfigId": 53,
+      "seatsAvailable": 143,
+      "startTime": "2026-12-23T22:10:00.000Z",
+      "status": 0,
+      "totalSeats": 161
+     },
+     {
+      "id": 889017,
+      "isPrivateWatchParty": false,
+      "linkedShowtimeId": 0,
+      "midnightShowtime": false,
+      "passRestricted": true,
+      "seatingConfigId": 31,
+      "seatsAvailable": 64,
+      "startTime": "2026-12-23T22:45:00.000Z",
+      "status": 0,
+      "totalSeats": 87
+     },
+     {
+      "id": 874765,
+      "isPrivateWatchParty": false,
+      "linkedShowtimeId": 0,
+      "midnightShowtime": false,
+      "passRestricted": true,
+      "seatingConfigId": 32,
+      "seatsAvailable": 82,
+      "startTime": "2026-12-24T00:30:00.000Z",
+      "status": 0,
+      "totalSeats": 110
+     },
+     {
+      "id": 874774,
+      "isPrivateWatchParty": false,
+      "linkedShowtimeId": 0,
+      "midnightShowtime": false,
+      "passRestricted": true,
+      "seatingConfigId": 53,
+      "seatsAvailable": 132,
+      "startTime": "2026-12-24T01:45:00.000Z",
+      "status": 0,
+      "totalSeats": 161
+     },
+     {
+      "id": 874766,
+      "isPrivateWatchParty": false,
+      "linkedShowtimeId": 0,
+      "midnightShowtime": false,
+      "passRestricted": true,
+      "seatingConfigId": 32,
+      "seatsAvailable": 104,
+      "startTime": "2026-12-24T04:05:00.000Z",
+      "status": 0,
+      "totalSeats": 110
+     },
+     {
+      "id": 889444,
+      "isPrivateWatchParty": false,
+      "linkedShowtimeId": 0,
+      "midnightShowtime": false,
+      "passRestricted": true,
+      "seatingConfigId": 44,
+      "seatsAvailable": 87,
+      "startTime": "2026-12-24T05:40:00.000Z",
+      "status": 0,
+      "totalSeats": 87
+     }
+    ]
+   }
+  ]
+ }
+]
