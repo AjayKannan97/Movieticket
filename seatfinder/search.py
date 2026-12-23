@@ -1,8 +1,8 @@
 """Search orchestration: validate input, read the feeds, emit progress and results."""
 import math
 import re
-from datetime import date, datetime
-from typing import Dict, Iterator, List
+from datetime import date, datetime, time
+from typing import Dict, Iterator, List, Optional
 
 from . import core
 from .cinemark import CinemarkBlocked
@@ -30,6 +30,16 @@ def _date(text: str, what: str) -> date:
         return datetime.strptime(text, "%Y-%m-%d").date()
     except ValueError:
         raise BadInput("%s is not a valid date." % what)
+
+
+def _time(q: Dict[str, str], key: str, what: str) -> Optional[time]:
+    text = (q.get(key) or "").strip()
+    if not text:
+        return None
+    m = re.fullmatch(r"([0-9]{1,2}):([0-9]{2})(?::[0-9]{2})?", text)
+    if not m or int(m.group(1)) > 23 or int(m.group(2)) > 59:
+        raise BadInput("%s must be a time like 18:30." % what)
+    return time(int(m.group(1)), int(m.group(2)))
 
 
 def parse_params(q: Dict[str, str], today: date) -> dict:
@@ -60,7 +70,15 @@ def parse_params(q: Dict[str, str], today: date) -> dict:
     if n < 1 or n > MAX_GROUP:
         raise BadInput("Seats together must be between 1 and %d." % MAX_GROUP)
 
-    return {"zip": zipcode, "radius_km": radius, "start": start, "end": end, "n": n}
+    return {
+        "zip": zipcode,
+        "radius_km": radius,
+        "start": start,
+        "end": end,
+        "n": n,
+        "time_from": _time(q, "tfrom", "Earliest start"),
+        "time_to": _time(q, "tto", "Latest start"),
+    }
 
 
 def _fmt_km(km: float) -> str:
@@ -133,7 +151,16 @@ def run_search(params: dict, client, now: datetime) -> Iterator[dict]:
                 yield {"type": "error", "message": str(e)}
                 return
             showtimes.extend(
-                core.extract_showtimes(t, movies, params["n"], now, params["start"], params["end"])
+                core.extract_showtimes(
+                    t,
+                    movies,
+                    params["n"],
+                    now,
+                    params["start"],
+                    params["end"],
+                    params.get("time_from"),
+                    params.get("time_to"),
+                )
             )
             done += 1
             yield {

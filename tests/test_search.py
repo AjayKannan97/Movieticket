@@ -85,6 +85,20 @@ class ParseTests(unittest.TestCase):
         with self.assertRaises(BadInput):
             parse_params({"zip": "75024"}, TODAY)
 
+    def test_time_window_parsed(self):
+        from datetime import time
+        p = parse_params(dict(GOOD, tfrom="18:00", tto="21:30"), TODAY)
+        self.assertEqual((p["time_from"], p["time_to"]), (time(18, 0), time(21, 30)))
+        p = parse_params(GOOD, TODAY)
+        self.assertEqual((p["time_from"], p["time_to"]), (None, None))
+        p = parse_params(dict(GOOD, tfrom="", tto="21:30"), TODAY)
+        self.assertEqual((p["time_from"], p["time_to"]), (None, time(21, 30)))
+
+    def test_time_window_rejects_garbage(self):
+        for bad in [{"tfrom": "25:00"}, {"tto": "evening"}, {"tfrom": "18"}, {"tto": "18:60"}]:
+            with self.assertRaises(BadInput, msg=str(bad)):
+                parse_params(dict(GOOD, **bad), TODAY)
+
 
 class SearchTests(unittest.TestCase):
     def run_it(self, client, **over):
@@ -160,6 +174,16 @@ class SearchTests(unittest.TestCase):
         ev = self.run_it(c)
         self.assertEqual(ev[-1]["type"], "result")
         self.assertEqual((ev[-1]["movies"], ev[-1]["showtimeCount"]), ([], 0))
+
+    def test_time_window_filters_results(self):
+        c = FakeClient([theaters(1, step=1.0)])
+        all_ = self.run_it(c)[-1]["showtimeCount"]
+        some = self.run_it(c, tfrom="18:00", tto="21:00")
+        self.assertEqual(some[-1]["type"], "result")
+        self.assertLess(some[-1]["showtimeCount"], all_)
+        for m in some[-1]["movies"]:
+            for s in m["ranked"]:
+                self.assertTrue("18:00:00" <= s["localStart"][11:] <= "21:00:00", s["localStart"])
 
     def test_non_string_timezone_does_not_crash(self):
         t = theaters(1, step=1.0)
