@@ -2,7 +2,7 @@
 
 Nothing in this module touches the network.
 """
-from datetime import date, datetime, timedelta, timezone
+from datetime import date, datetime, time, timedelta, timezone
 from typing import Dict, List, Optional
 from urllib.parse import urlencode
 from zoneinfo import ZoneInfo
@@ -94,10 +94,34 @@ def _key(v):
     return None
 
 
+def in_time_window(t: time, earliest: Optional[time], latest: Optional[time]) -> bool:
+    """Is start time t inside the window? Either end may be open (None).
+
+    If earliest is later than latest the window wraps midnight (21:00 to 01:00).
+    """
+    if earliest is not None and latest is not None and earliest > latest:
+        return t >= earliest or t <= latest
+    if earliest is not None and t < earliest:
+        return False
+    if latest is not None and t > latest:
+        return False
+    return True
+
+
 def extract_showtimes(
-    theater: dict, movies: List[dict], n: int, now: datetime, start: date, end: date
+    theater: dict,
+    movies: List[dict],
+    n: int,
+    now: datetime,
+    start: date,
+    end: date,
+    time_from: Optional[time] = None,
+    time_to: Optional[time] = None,
 ) -> List[dict]:
-    """Flatten one theater's showtime feed into the showtimes a group of n could use."""
+    """Flatten one theater's showtime feed into the showtimes a group of n could use.
+
+    time_from / time_to limit the start time of day, in the theater's local time.
+    """
     try:
         tz = ZoneInfo(_text(theater.get("timeZone"), "UTC"))
     except Exception:
@@ -122,6 +146,8 @@ def extract_showtimes(
                     continue
                 local = utc.astimezone(tz).replace(tzinfo=None)
                 if not (start <= local.date() <= end):
+                    continue
+                if not in_time_window(local.time().replace(second=0), time_from, time_to):
                     continue
                 movie_id = _key(m.get("cinemarkMovieId"))
                 runtime = m.get("movieRuntimeMinutes")
@@ -151,8 +177,26 @@ def extract_showtimes(
     return out
 
 
+def _rank_key(s: dict):
+    """Best availability first: emptiest share, then most seats, then nearest, then earliest."""
+    dist = s.get("distanceKm")
+    return (
+        -(s["free"] / s["total"]),
+        -s["free"],
+        dist is None,
+        dist or 0,
+        s["localStart"],
+    )
+
+
 def group_results(showtimes: List[dict], theaters: List[dict]) -> List[dict]:
-    """Group by movie, then theater (nearest first), then start time. Drops duplicates."""
+    """Group showtimes by movie. Drops duplicates.
+
+    Each movie carries two views of the same showtimes:
+      "ranked"   - flat list, best availability first (see _rank_key)
+      "theaters" - by theater (nearest first), then start time
+    and "bestShare", the free share of its best showtime.
+    """
     by_id = {t.get("theaterId"): t for t in theaters}
     seen = set()
     movies: Dict[object, dict] = {}
@@ -183,6 +227,8 @@ def group_results(showtimes: List[dict], theaters: List[dict]) -> List[dict]:
                 "showtimes": [],
             },
         )
+        s["theaterName"] = entry["name"]
+        s["distanceKm"] = entry["distanceKm"]
         entry["showtimes"].append(s)
     result = []
     for mv in sorted(movies.values(), key=lambda m: m["movieTitle"].lower()):
@@ -191,5 +237,7 @@ def group_results(showtimes: List[dict], theaters: List[dict]) -> List[dict]:
             t["showtimes"].sort(key=lambda s: s["localStart"])
         ths.sort(key=lambda t: (t["distanceKm"] is None, t["distanceKm"] or 0))
         mv["theaters"] = ths
+        mv["ranked"] = sorted((s for t in ths for s in t["showtimes"]), key=_rank_key)
+        mv["bestShare"] = mv["ranked"][0]["free"] / mv["ranked"][0]["total"]
         result.append(mv)
     return result

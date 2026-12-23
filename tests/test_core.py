@@ -1,11 +1,12 @@
 import json
 import os
 import unittest
-from datetime import date, datetime, timezone
+from datetime import date, datetime, time, timezone
 
 from seatfinder.core import (
     date_range,
     extract_showtimes,
+    in_time_window,
     group_results,
     km_to_miles,
     label,
@@ -184,6 +185,68 @@ class OddFeedData(unittest.TestCase):
         mv[0]["showtimesByPrintType"][0]["printTypeName"] = ["XD"]
         r = extract_showtimes(dict(THEATER, timeZone=["bad"]), mv, 4, NOW, D, date(2026, 12, 24))
         self.assertEqual((r[0]["rating"], r[0]["format"], r[0]["runtimeMin"]), ("", "", None))
+
+
+class TimeWindow(unittest.TestCase):
+    def test_window(self):
+        t = time
+        self.assertTrue(in_time_window(t(18, 0), None, None))
+        self.assertTrue(in_time_window(t(18, 0), t(18, 0), t(21, 0)))   # inclusive start
+        self.assertTrue(in_time_window(t(21, 0), t(18, 0), t(21, 0)))   # inclusive end
+        self.assertFalse(in_time_window(t(17, 59), t(18, 0), t(21, 0)))
+        self.assertFalse(in_time_window(t(21, 1), t(18, 0), t(21, 0)))
+        self.assertTrue(in_time_window(t(23, 0), t(18, 0), None))       # open end
+        self.assertFalse(in_time_window(t(9, 0), t(18, 0), None))
+        self.assertTrue(in_time_window(t(9, 0), None, t(12, 0)))        # open start
+        self.assertFalse(in_time_window(t(13, 0), None, t(12, 0)))
+
+    def test_window_wraps_midnight(self):
+        t = time
+        self.assertTrue(in_time_window(t(23, 30), t(21, 0), t(1, 0)))
+        self.assertTrue(in_time_window(t(0, 30), t(21, 0), t(1, 0)))
+        self.assertFalse(in_time_window(t(15, 0), t(21, 0), t(1, 0)))
+
+    def test_extract_applies_window_in_theater_local_time(self):
+        shows = [mk(1, "2026-12-23T17:00:00.000Z", 100, 273),   # 11:00 local
+                 mk(2, "2026-12-24T01:00:00.000Z", 100, 273),   # 19:00 local
+                 mk(3, "2026-12-24T04:40:00.000Z", 100, 273)]   # 22:40 local
+        r = extract_showtimes(THEATER, movie(shows), 4, NOW, D, D, time(18, 0), time(21, 0))
+        self.assertEqual([s["showtimeId"] for s in r], [2])
+        r = extract_showtimes(THEATER, movie(shows), 4, NOW, D, D)
+        self.assertEqual(len(r), 3)
+
+
+class Ranking(unittest.TestCase):
+    def test_ranked_by_share_of_free_seats(self):
+        far = dict(THEATER, theaterId=5, theaterName="Far", distanceInMiles=5.0)
+        near = extract_showtimes(THEATER, movie([
+            mk(1, "2026-12-24T01:00:00.000Z", 50, 200),    # 25%
+            mk(2, "2026-12-24T02:00:00.000Z", 180, 200),   # 90%
+        ]), 4, NOW, D, D)
+        other = extract_showtimes(far, movie([
+            mk(3, "2026-12-24T03:00:00.000Z", 60, 100),    # 60%
+        ]), 4, NOW, D, D)
+        g = group_results(near + other, [THEATER, far])
+        ranked = g[0]["ranked"]
+        self.assertEqual([s["showtimeId"] for s in ranked], [2, 3, 1])
+        self.assertEqual((ranked[1]["theaterName"], ranked[1]["distanceKm"]), ("Far", 8.0))
+        self.assertAlmostEqual(g[0]["bestShare"], 0.9)
+
+    def test_ties_break_on_more_seats_then_nearer_then_earlier(self):
+        far = dict(THEATER, theaterId=5, theaterName="Far", distanceInMiles=5.0)
+        a = extract_showtimes(far, movie([mk(1, "2026-12-24T01:00:00.000Z", 100, 200)]), 4, NOW, D, D)
+        b = extract_showtimes(THEATER, movie([
+            mk(2, "2026-12-24T03:00:00.000Z", 100, 200),
+            mk(3, "2026-12-24T02:00:00.000Z", 100, 200),
+            mk(4, "2026-12-24T02:30:00.000Z", 150, 300),
+        ]), 4, NOW, D, D)
+        g = group_results(a + b, [THEATER, far])
+        self.assertEqual([s["showtimeId"] for s in g[0]["ranked"]], [4, 3, 2, 1])
+
+    def test_grouped_view_still_present(self):
+        a = extract_showtimes(THEATER, movie([mk(1, "2026-12-24T01:00:00.000Z", 100, 273)]), 4, NOW, D, D)
+        g = group_results(a, [THEATER])
+        self.assertEqual(len(g[0]["theaters"][0]["showtimes"]), 1)
 
 
 if __name__ == "__main__":

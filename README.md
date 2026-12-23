@@ -15,9 +15,16 @@ Use `--port 9000` for another port.
 ## Use
 
 1. Enter a US ZIP code, a radius in km, a date range, and how many seats you
-   want together. Press Search.
-2. Results are grouped by movie, then theater (nearest first), then time. Each
-   showtime shows seats free and a label:
+   want together. Optionally set an earliest and/or latest start time (theater
+   local time) to keep only, say, evening shows; a window like 21:00 to 01:00
+   wraps past midnight. Press Search.
+2. Results are grouped by movie and ordered by **best availability**: within a
+   movie, the showtime with the largest share of free seats comes first (ties:
+   more free seats, then nearer theater, then earlier start), and the movie
+   with the emptiest showtime comes first. Switch to **Theater and time** to
+   see them by theater (nearest first) and start time instead. "Best" is
+   judged from seat counts only; which exact seats are free is on the seat map.
+   Each showtime shows seats free and a label:
    - **Likely** — at least 30% of seats free and at least 3× your group size
    - **Tight** — under 10% free, or fewer than 2× your group size
    - **Maybe** — anything in between
